@@ -131,3 +131,11 @@ Prerequisites: Docker and Docker Compose, local Kubernetes, Jenkins, Prometheus 
 ## Author
 - **Oussama Dhraief**
 - Academic mini-project completed as part of the **DevOps 2024–25** course with Dr. Salah Gontara.
+
+## Screenshots
+
+Local frontend demo with synthetic support tickets and mocked API responses.
+
+![Tickets dashboard](docs/screenshots/tickets-dashboard.png)
+
+![Submitted ticket list](docs/screenshots/tickets-list.png)
