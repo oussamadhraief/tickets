@@ -1,102 +1,93 @@
+# Tickets | DevOps Project
 
-# Mini-Projet DevOps: Conteneurisation et Déploiement d'une Application Web
+An academic full-stack ticketing project focused on the development and deployment lifecycle of a containerized web application.
 
-## Introduction
+## Project scope
+- Separate frontend and backend applications
+- Containerized local development with Docker Compose
+- Kubernetes deployment configurations using Helm
+- CI/CD configuration with GitHub Actions and Jenkins
 
-Ce projet vise à conteneuriser et déployer une application web existante sur un cluster Kubernetes local, tout en mettant en place un système de monitoring avancé avec Prometheus et Grafana. 
+The project also explores container security scanning, application monitoring and GitOps deployment.
 
----
+The detailed project documentation below describes the original infrastructure and deployment steps. These are historical coursework examples; verify paths, namespaces and resource names in your own environment before running commands.
 
-## Objectifs
+## Objectives
 
-- Conteneurisation de l'application web à l'aide de **Docker**.
-- Déploiement de l'application sur un cluster **Kubernetes** local (Minikube, Kind, ou k3s).
-- Mise en œuvre de l'intégration continue avec **Jenkins**.
-- Surveillance et observabilité de l'application avec **Prometheus** et **Grafana**.
-- (Optionnel) Déploiement sur un cluster managé (AKS ou EKS).
+- Containerize the web application with Docker.
+- Deploy it to a local Kubernetes cluster (Minikube, Kind or k3s).
+- Implement continuous integration with Jenkins.
+- Monitor application metrics with Prometheus and Grafana.
+- Optional extension: deploy to a managed cluster (AKS or EKS).
 
----
+## Project components
 
-## Contenu du Projet
+### Web application
+- Frontend and backend; container-compatible architecture.
 
-### 1. Application Web
-- Application développée en architecture MVC ou microservices.
-- Compatible avec Docker pour la conteneurisation.
+### Containerization
+- Dockerfiles for components and services.
+- Docker Compose for local development.
 
-### 2. Conteneurisation
-- **Dockerfiles** pour chaque composant/service.
-- **docker-compose.yml** pour tester l'application en local.
+### Continuous integration
+- Jenkins pipeline for building Docker images, scanning with Trivy and pushing images to Docker Hub.
 
-### 3. Intégration Continue
-- Utilisation d'un **pipeline Jenkins** pour :
-  - Construction des images Docker.
-  - Scan des vulnérabilités avec **Trivy**.
-  - Push des images vers **Docker Hub**.
+### Kubernetes deployment
+- Local cluster using Minikube or Kind.
+- Deployment, Service and ConfigMap configurations.
+- Helm charts to organize deployments; ArgoCD for GitOps.
 
-### 4. Déploiement sur Kubernetes
-- Configuration d'un cluster local avec Minikube ou Kind.
-- Manifestes Kubernetes incluant **Deployments**, **Services**, et **ConfigMaps**.
-- Utilisation de **Helm Charts** pour faciliter le déploiement.
-- Gestion GitOps via **ArgoCD**.
+### Monitoring
+- Prometheus for metrics collection.
+- Grafana for dashboards and visualization.
 
-### 5. Monitoring
-- **Prometheus** pour collecter les métriques.
-- **Grafana** pour visualiser les métriques sur des tableaux de bord personnalisés.
+## Installation and deployment
 
----
+Prerequisites: Docker and Docker Compose, local Kubernetes, Jenkins, Prometheus and Grafana.
 
-## Installation et Déploiement
-
-### Prérequis
-- Docker et Docker Compose installés.
-- Kubernetes local (Minikube ou Kind).
-- Jenkins configuré.
-- Outils de monitoring (Prometheus, Grafana).
-
-### Étapes
-1. **Cloner le dépôt :**
+### Steps
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/oussamadhraief/tickets.git
    cd tickets
    ```
 
-2. **Configurer Docker Compose :**
+2. **Configure Docker Compose:**
    ```bash
    docker-compose up
    ```
 
-3. **Configurer le cluster Kubernetes :**
-   - Créer un cluster local avec Minikube :
+3. **Configure the Kubernetes cluster:**
+   - Create a local Minikube cluster:
      ```bash
      minikube start
      ```
-   - Appliquer les manifestes Kubernetes pour le frontend :
+   - Apply frontend Kubernetes manifests (verify their locations):
      ```bash
      kubectl apply -f frontend-deployment.yaml
      kubectl apply -f frontend-service.yaml
      ```
-   - Appliquer les manifestes Kubernetes pour le backend :
+   - Apply backend Kubernetes manifests (verify their locations):
      ```bash
      kubectl apply -f backend-deployment.yaml
      kubectl apply -f backend-service.yaml
      ```
 
-4. **Déployer le pipeline Jenkins :**
-   - Configurer le **Jenkinsfile** pour le pipeline CI/CD.
+4. **Set up the Jenkins pipeline:**
+   - Configure the **Jenkinsfile** for CI/CD.
 
-5. **Configurer Prometheus et Grafana :**
-   - Appliquer les fichiers de configuration dans le cluster :
+5. **Configure Prometheus and Grafana:**
+   - Apply the monitoring configuration to the cluster:
      ```bash
      kubectl apply -f monitoring/
      ```
 
-6. **Démarrage et Visualisation**
-   - Démarrer Minikube et préparer l'environnement :
+6. **Startup and visualization**
+   - Start Minikube and prepare the development environment:
      ```bash
      minikube start
-     docker restart $(docker ps -a -q)
      ```
-   - Configurer le port forwarding pour les différents services :
+   - Configure port forwarding for the relevant services. The following use example resource names from the original coursework:
      - **Prometheus (Monitoring)** :
        ```bash
        kubectl port-forward -n monitoring prometheus-server-dc8d896f6-j4j6w 9090:9090
@@ -132,11 +123,11 @@ Ce projet vise à conteneuriser et déployer une application web existante sur u
 
 ---
 
-### Système d'exploitation
-- Ce projet a été créé et testé sur **Ubuntu** pour garantir la compatibilité avec les outils utilisés.
+### Operating system
+- The original project was created and tested on **Ubuntu**.
 
 ---
 
-## Auteurs
+## Author
 - **Oussama Dhraief**
-- Mini-projet réalisé dans le cadre du cours de **DevOps 2024-25** avec Dr. Salah Gontara.
+- Academic mini-project completed as part of the **DevOps 2024–25** course with Dr. Salah Gontara.
