@@ -40,7 +40,7 @@ export const UserProvider = ({ children }) => {
   useEffect(() => {
     const handleStorageChange = () => {
       const token = localStorage.getItem('token');
-      if (!token && user) {
+      if (!token) {
         setUser(null); // Clear user data if token is removed
       }
     };
