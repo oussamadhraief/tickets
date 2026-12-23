@@ -1,18 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import { UserProvider } from '../../contexts/UserContext'
 import { LuLayoutDashboard } from "react-icons/lu";
 import { IoTicketOutline } from "react-icons/io5";
-import axios from "axios";
 import DashboardNavbar from "./DashboardNavbar";
 import { CiSettings } from "react-icons/ci";
-import { api_base_url } from "../../config"
 
 export default function DashboardLayout() {
-  const navigate = useNavigate()
-
   const [isOpen, setIsOpen] = useState(true);
-  const [tickets, setTickets] = useState([]);
 
   useEffect(() => {
     const mql = window.matchMedia("(max-width: 1023px)");
@@ -20,18 +15,6 @@ export default function DashboardLayout() {
       setIsOpen(false);
     }
 
-    const getTickets = () => {
-      axios.get(`${api_base_url}/api/tickets`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
-      }).then((res) => {
-        {
-          setTickets(res.data.tickets);
-        }
-      });
-    };
-    getTickets();
   }, []);
 
 
