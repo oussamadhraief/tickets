@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { readTokenSecret } = require('../config');
 
 module.exports = function(req, res, next) {
   const token = req.header('Authorization');
@@ -7,7 +8,7 @@ module.exports = function(req, res, next) {
   }
 
   try {
-    const decoded = jwt.verify(token.split(' ')[1], "62e891a75bed4051b8c2cc1b459706f7f1117d60076e9d0145e8726052ff5955");
+    const decoded = jwt.verify(token.split(' ')[1], readTokenSecret(), { algorithms: ['HS256'] });
     req.user = decoded;
     
     req.user.role = decoded.role;
