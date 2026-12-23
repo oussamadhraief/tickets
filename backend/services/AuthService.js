@@ -2,11 +2,11 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/UserModel");
 const { transportmail } = require("../utils/email");
+const { readTokenSecret, readMailConfig } = require("../config");
 
 const register = async (req, res) => {
   try {
     const emailExists = await User.findOne({ email: req.body.email });
-    console.log(emailExists);
     if (emailExists) return res.status(400).send("Email already exists");
 
     const salt = await bcrypt.genSalt(10);
@@ -22,7 +22,7 @@ const register = async (req, res) => {
     await user.save();
 
     const mailContent = {
-      from: 'oussema.dhraief@gmail.com',
+      from: readMailConfig().from,
       to: req.body.email,
       subject: 'Welcome to HelpDesk',
       text: `Dear ${req.body.name},
@@ -60,13 +60,13 @@ const login = async (req, res) => {
   const validPass = await bcrypt.compare(req.body.password, user.password);
   if (!validPass) return res.status(400).send("Email or password is wrong");
   
-  const token = jwt.sign({ _id: user._id, role: user.role }, "62e891a75bed4051b8c2cc1b459706f7f1117d60076e9d0145e8726052ff5955");
+  const token = jwt.sign({ _id: user._id, role: user.role }, readTokenSecret(), { algorithm: "HS256" });
   res.header("auth-token", token).send(token);
 };
 
 const getUser = async (req, res) => {
   try {
-    const user = await User.findById(req.user._id);
+    const user = await User.findById(req.user._id).select("-password");
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
@@ -79,9 +79,11 @@ const getUser = async (req, res) => {
 
 const updateUserInfo = async (req, res) => {
   try {
+    const allowedFields = ["name", "username", "email", "country", "phone", "method", "language", "address"];
+    const changes = Object.fromEntries(allowedFields.filter(field => typeof req.body?.[field] === "string").map(field => [field, req.body[field]]));
     await User.findOneAndUpdate(
       { _id: req.user._id },
-      { $set: req.body },
+      { $set: changes },
       { new: true }
     );
     res.status(200).json({ success: true });
