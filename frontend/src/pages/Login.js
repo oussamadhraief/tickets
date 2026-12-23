@@ -85,12 +85,9 @@ export default function Login() {
             </div>
             <div className="flex items-center mb-6 -mt-4">
               <div className="flex ml-auto">
-                <a
-                  href="#"
-                  className="inline-flex text-xs font-thin text-gray-500 sm:text-sm hover:text-gray-700"
-                >
+                <span aria-disabled="true" className="inline-flex text-xs font-thin text-gray-500 sm:text-sm hover:text-gray-700">
                   Forgot Your Password?
-                </a>
+                </span>
               </div>
             </div>
             <div className="flex w-full">

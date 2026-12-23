@@ -156,7 +156,7 @@ export default function Dashboard() {
           </div>
         </div>
       </section>
-        {user?.role == 'admin' && <div className=" lg:min-w-[505px] max-w-full lg:max-w-[700px] aspect-[6/3] lg:aspect-video flex-grow flex-1 shadow bg-white rounded-2xl h-fit lg:min-h-[400px] md:p-4 hidden sm:flex items-center justify-center ">
+        {user?.role === 'admin' && <div className=" lg:min-w-[505px] max-w-full lg:max-w-[700px] aspect-[6/3] lg:aspect-video flex-grow flex-1 shadow bg-white rounded-2xl h-fit lg:min-h-[400px] md:p-4 hidden sm:flex items-center justify-center ">
           <Line options={options} data={data} />
         </div>}
     </div>

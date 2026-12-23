@@ -1,10 +1,11 @@
 const nodemailer = require('nodemailer');
+const { readMailConfig } = require('../config');
 
-let transportmail = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: 'oussema.dhraief@gmail.com',
-      pass: 'aycjkupnudvwlceu'
-  }})
+const transportmail = {
+  sendMail(message, callback) {
+    const { service, auth } = readMailConfig();
+    return nodemailer.createTransport({ service, auth }).sendMail(message, callback);
+  },
+};
 
-  module.exports = { transportmail }
+module.exports = { transportmail };

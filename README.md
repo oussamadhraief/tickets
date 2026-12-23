@@ -43,6 +43,8 @@ The detailed project documentation below describes the original infrastructure a
 
 ## Installation and deployment
 
+The original automatic deployment workflow is disabled. CI is limited to backend tests and the frontend production build; no external deployment is performed. The deployment instructions below are historical and for local or separately configured environments.
+
 Prerequisites: Docker and Docker Compose, local Kubernetes, Jenkins, Prometheus and Grafana.
 
 ### Steps
@@ -53,9 +55,19 @@ Prerequisites: Docker and Docker Compose, local Kubernetes, Jenkins, Prometheus 
    ```
 
 2. **Configure Docker Compose:**
+
+   Copy the template and populate it with your own credentials in a private local editor. Use a fresh random signing key of at least 32 characters. Both images are built locally from the current checkout using Node.js 24; no credentials are embedded in them. The frontend defaults to http://localhost:5000 for its API. Set the public REACT_APP_API_BASE_URL environment variable before starting or building the frontend for a different deployment.
+
    ```bash
-   docker-compose up
+   cp backend/.env.example backend/.env
+   docker compose up --build
    ```
+
+   For Kubernetes, configure the `tickets-backend-config` Secret in your deployment namespace from a private environment file (never commit the file). Build and push a fresh backend image from the updated source, then set the deployment image to your new tag before applying the manifest. Set the public frontend API origin in the tickets-frontend-config ConfigMap under REACT_APP_API_BASE_URL. Do not publish or reuse legacy images containing embedded secrets.
+
+   Run backend unit and configuration checks with `cd backend && npm ci && npm test`. They use mocks, never real database or mail connections. The frontend production build can be checked with `cd frontend && npm ci --legacy-peer-deps && CI=true npm run build`.
+
+   Any real credentials previously committed must be rotated at their respective providers. Rotating the signing key invalidates existing sessions. Old commit history and previously built images must also be treated as sensitive even after the current source is updated.
 
 3. **Configure the Kubernetes cluster:**
    - Create a local Minikube cluster:
@@ -131,3 +143,11 @@ Prerequisites: Docker and Docker Compose, local Kubernetes, Jenkins, Prometheus 
 ## Author
 - **Oussama Dhraief**
 - Academic mini-project completed as part of the **DevOps 2024–25** course with Dr. Salah Gontara.
+
+## Screenshots
+
+Local frontend demo with synthetic support tickets and mocked API responses.
+
+![Tickets dashboard](docs/screenshots/tickets-dashboard.png)
+
+![Submitted ticket list](docs/screenshots/tickets-list.png)

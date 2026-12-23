@@ -1,0 +1,7 @@
+node_modules
+build
+.env
+.env.*
+!.env.example
+minikube-linux-amd64
+npm-debug.log*

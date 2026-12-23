@@ -1,28 +1,38 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const bodyParser = require('body-parser');
 const cors = require('cors');
 require('dotenv').config();
-const ticketRoutes = require('./routes/TicketRoutes');
-const commentRoutes = require('./routes/CommentRoutes');
-const authRoutes = require('./routes/AuthRoutes');
+const { readConfig } = require('./config');
 
-const app = express();
-const PORT = 5000;
+function createApp() {
+  const ticketRoutes = require('./routes/TicketRoutes');
+  const commentRoutes = require('./routes/CommentRoutes');
+  const authRoutes = require('./routes/AuthRoutes');
+  const app = express();
+  app.use(cors());
+  app.use(express.json());
+  app.use('/api/auth', authRoutes);
+  app.use('/api/tickets', ticketRoutes);
+  app.use('/api/comments', commentRoutes);
+  return app;
+}
 
-app.use(cors());
-app.use(bodyParser.json());
+async function start({ env = process.env, connect = mongoose.connect.bind(mongoose), makeApp = createApp } = {}) {
+  const config = readConfig(env);
+  await connect(config.mongoUri);
+  console.log('MongoDB connected');
+  return makeApp().listen(config.port, () => {
+    console.log(`Server is running on port ${config.port}`);
+  });
+}
 
-mongoose.connect("mongodb+srv://oussamadhraief:b7jpHdoak7GIejm6@helpdesk.xjkm5ij.mongodb.net/")
-.then(() => console.log('MongoDB connected'))
-.catch(err => console.error(err));
+if (require.main === module) {
+  start().catch(error => {
+    // Driver failures may include a URI containing credentials.
+    const isConfigurationError = /^(Missing required environment variable:|TOKEN_SECRET must|MONGODB_URI must|PORT must)/.test(error.message);
+    console.error(isConfigurationError ? error.message : 'Server startup failed; check database configuration and availability.');
+    process.exitCode = 1;
+  });
+}
 
-app.use('/api/auth', authRoutes);
-
-app.use('/api/tickets', ticketRoutes);
-
-app.use('/api/comments', commentRoutes);
-
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+module.exports = { createApp, start };
