@@ -7,18 +7,18 @@ export default function AdminDashboard() {
     <div className="bg-black min-h-screen w-64 px-4 py-8">
         <div className="text-white mb-8 text-2xl font-semibold">AdminPro</div>
         <nav className="mt-10">
-            <a className="text-gray-300 py-2 px-4 flex items-center transition-colors duration-200 relative block hover:text-white" href="#">
+            <span className="text-gray-300 py-2 px-4 flex items-center transition-colors duration-200 relative block hover:text-white" aria-disabled="true">
                 <span className="inline-block ml-4">Dashboard</span>
-            </a>
-            <a className="text-gray-300 py-2 px-4 flex items-center transition-colors duration-200 relative block hover:text-white" href="#">
+            </span>
+            <span className="text-gray-300 py-2 px-4 flex items-center transition-colors duration-200 relative block hover:text-white" aria-disabled="true">
                 <span className="inline-block ml-4">Users</span>
-            </a>
-            <a className="text-gray-300 py-2 px-4 flex items-center transition-colors duration-200 relative block hover:text-white" href="#">
+            </span>
+            <span className="text-gray-300 py-2 px-4 flex items-center transition-colors duration-200 relative block hover:text-white" aria-disabled="true">
                 <span className="inline-block ml-4">Settings</span>
-            </a>
-            <a className="text-gray-300 py-2 px-4 flex items-center transition-colors duration-200 relative block hover:text-white" href="#">
+            </span>
+            <span className="text-gray-300 py-2 px-4 flex items-center transition-colors duration-200 relative block hover:text-white" aria-disabled="true">
                 <span className="inline-block ml-4">Reports</span>
-            </a>
+            </span>
         </nav>
     </div>
 
